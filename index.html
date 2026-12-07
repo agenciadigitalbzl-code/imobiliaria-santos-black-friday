@@ -212,6 +212,83 @@ h1,h2{margin:0;font-family:var(--titulo);font-weight:800;line-height:.95;letter-
 @media (min-width:768px){.barra{display:none}}
 @media (min-width:481px){.topo{padding-top:30px}}
 @media (max-width:359px){.btn,.btn-casas{justify-content:center;padding:0 14px;font-size:15px}.btn-seta{display:none}.topo-btn{font-size:11.5px;padding:0 12px 0 10px}.topo-logo{width:112px}}
+
+/* ================= COMPUTADOR ================= */
+@media (min-width:960px){
+  body{
+    background:
+      radial-gradient(700px 520px at 92% 80px, rgba(20,176,248,.16), transparent 70%),
+      radial-gradient(640px 520px at -120px 1300px, rgba(0,120,194,.08), transparent 70%),
+      var(--fundo);
+  }
+  .pagina{max-width:1200px;padding:0 48px}
+  .topo{padding:32px 0 0}
+  .topo-logo{width:172px}
+  .topo-btn{min-height:50px;padding:0 22px 0 16px;font-size:14px}
+  .topo-btn svg{width:22px;height:22px}
+
+  /* Hero e corretor lado a lado */
+  main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);column-gap:clamp(44px,6vw,80px);align-items:center}
+  main > :not(.hero):not(.corretor){grid-column:1 / -1}
+  .hero{padding:48px 0 40px}
+  .rotulo{font-size:13px;letter-spacing:2.6px}
+  .rotulo::before{width:36px}
+  .hero h1{margin-top:20px;font-size:clamp(76px,7.4vw,98px)}
+  .hero-sub{margin-top:22px;max-width:460px;font-size:19px}
+  .hero .btn{margin-top:36px;max-width:420px}
+  .corretor{margin-top:40px;width:100%;max-width:460px;justify-self:end}
+  .casa{height:510px}
+  .corretor-card{margin:-64px 16px 0;padding:24px 18px 18px}
+  .corretor-card h2{font-size:36px}
+
+  /* Títulos de seção */
+  .secao{margin-top:120px}
+  .secao-cabeca{flex-direction:row;align-items:center;gap:18px;margin-bottom:30px}
+  .secao-cabeca h2{font-size:54px}
+  .telhado-mini{width:44px;height:18px}
+
+  /* Folhas em 3 colunas */
+  .ajuda .folha,.contatos .folha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .folha .linha + .linha{border-top:0;border-left:1px solid var(--borda)}
+  .ajuda .linha{position:relative;flex-direction:column;align-items:flex-start;gap:20px;padding:30px 28px 32px}
+  .ajuda .icone{flex:none;width:56px;height:56px}
+  .ajuda .icone svg{width:26px;height:26px}
+  .ajuda .icone-texto{font-size:16px}
+  .ajuda .linha-texto{font-size:16.5px;padding-right:20px}
+  .ajuda .num{position:absolute;top:28px;right:28px;font-size:20px}
+  .contatos .linha{padding:24px 24px}
+
+  /* Preço e MCMV lado a lado */
+  .ajuda{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px}
+  .ajuda .secao-cabeca{margin-bottom:10px}
+  .ajuda .secao-cabeca,.ajuda .folha{grid-column:1 / -1}
+  .preco,.mcmv{margin-top:0}
+  .preco{display:grid;grid-template-columns:1fr auto;column-gap:32px;align-items:center;padding:36px 40px}
+  .preco > p{grid-column:1}
+  .preco-valor{font-size:88px;white-space:nowrap}
+  .btn-casas{grid-column:2;grid-row:1 / 4;margin-top:0;min-width:270px;min-height:62px}
+  .preco::after{right:-40px;width:260px;height:230px;bottom:-50px}
+  .mcmv{justify-content:center;gap:22px;padding:24px}
+  .mcmv-logo{flex-basis:120px;width:120px;height:120px;border-radius:22px}
+  .mcmv-texto{font-size:36px}
+
+  /* Chamada final em duas colunas */
+  .final{margin-top:120px;display:grid;grid-template-columns:1fr auto;column-gap:56px;align-items:center;padding:56px 64px;text-align:left}
+  .final .telhado-mini{grid-column:1;margin:0 0 18px;width:60px;height:26px}
+  .final h2{grid-column:1;font-size:60px}
+  .final .btn{grid-column:2;grid-row:1 / 3;margin-top:0;width:auto;min-width:340px;gap:28px}
+
+  /* Rodapé em linha */
+  .rodape{margin-top:120px}
+  .rodape-conteudo{max-width:1200px;padding:40px 48px;display:grid;grid-template-columns:1fr auto;row-gap:4px;align-items:center;text-align:right}
+  .rodape img{grid-row:1 / 3;width:168px}
+  .rodape .creci{font-size:14px}
+  .rodape .end{font-size:13.5px}
+}
+@media (min-width:960px) and (max-width:1199px){
+  .preco,.mcmv{grid-column:1 / -1}
+  .mcmv{padding:20px}
+}
 </style>
 </head>
 <body>
@@ -254,7 +331,7 @@ h1,h2{margin:0;font-family:var(--titulo);font-weight:800;line-height:.95;letter-
     </section>
 
     <!-- COMO A GENTE TE AJUDA -->
-    <section class="secao surge">
+    <section class="secao ajuda surge">
       <div class="secao-cabeca">
         <svg class="telhado-mini" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12 17 2l15 10"/></svg>
         <h2>Como a gente <span>te ajuda</span></h2>
@@ -296,7 +373,7 @@ h1,h2{margin:0;font-family:var(--titulo);font-weight:800;line-height:.95;letter-
     </section>
 
     <!-- CONTATOS -->
-    <section class="secao surge">
+    <section class="secao contatos surge">
       <div class="secao-cabeca">
         <svg class="telhado-mini" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12 17 2l15 10"/></svg>
         <h2>Fale com a <span>Imobiliária Santos</span></h2>
