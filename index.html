@@ -117,7 +117,10 @@ h1,h2{margin:0;font-family:var(--titulo);font-weight:800;line-height:.95;letter-
 /* ---------- Corretor ---------- */
 .corretor{margin-top:44px;position:relative}
 .casa{position:relative;height:400px;clip-path:var(--telhado);background:#E9ECEF;overflow:hidden}
-.casa img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0}
+.casa img{ /* cabeça do corretor (48,8% x 23,5% da foto) no centro da casa, a 33% da altura */
+  position:absolute;left:50%;top:33%;width:125%;height:auto;max-width:none;
+  transform:translate(-48.8%,-23.5%);
+}
 .casa::after{ /* leve azul na base, onde o cartão encosta */
   content:"";position:absolute;left:0;right:0;bottom:0;height:42%;
   background:linear-gradient(to bottom,rgba(0,120,194,0),rgba(0,120,194,.35));
