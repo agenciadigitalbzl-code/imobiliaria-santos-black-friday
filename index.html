@@ -95,7 +95,7 @@ h1,h2{margin:0;font-family:var(--titulo);font-weight:800;line-height:.95;letter-
 .rotulo{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--azul)}
 .rotulo::before{content:"";width:26px;height:2px;border-radius:2px;background:var(--degrade)}
 .hero h1{margin-top:14px;font-size:clamp(50px,15.5vw,64px);color:var(--texto)}
-.hero h1 em{font-style:normal;color:var(--azul);background:linear-gradient(transparent 68%,rgba(20,176,248,.22) 68%,rgba(20,176,248,.22) 92%,transparent 92%);padding:0 2px}
+.hero h1 em{font-style:normal;color:var(--azul);padding:0 2px;background:linear-gradient(rgba(20,176,248,.22),rgba(20,176,248,.22)) no-repeat 0 89%/100% 24%}
 .hero-sub{margin-top:16px;max-width:330px;color:var(--texto-2);font-size:16px}
 
 /* Botões */
@@ -288,6 +288,53 @@ h1,h2{margin:0;font-family:var(--titulo);font-weight:800;line-height:.95;letter-
 @media (min-width:960px) and (max-width:1199px){
   .preco,.mcmv{grid-column:1 / -1}
   .mcmv{padding:20px}
+}
+
+/* ================= ANIMAÇÕES (só opacidade e movimento, leves) ================= */
+@keyframes sobe{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes marca{from{background-size:0% 24%}to{background-size:100% 24%}}
+@keyframes brilho{0%{translate:0 0}22%,100%{translate:420% 0}}
+@keyframes foto{from{scale:1.08}to{scale:1}}
+.topo{animation:sobe .7s cubic-bezier(.2,.7,.2,1) both}
+.hero > *{animation:sobe .8s cubic-bezier(.2,.7,.2,1) both}
+.hero > :nth-child(1){animation-delay:.08s}
+.hero > :nth-child(2){animation-delay:.18s}
+.hero > :nth-child(3){animation-delay:.32s}
+.hero > :nth-child(4){animation-delay:.44s}
+.hero h1 em{animation:marca 1s .75s cubic-bezier(.6,0,.2,1) both}
+
+/* Foto do corretor: aproxima de leve e o cartão sobe depois */
+.corretor.visivel .casa img{animation:foto 1.6s cubic-bezier(.2,.7,.2,1) both}
+.corretor .corretor-card{opacity:0;translate:0 22px;transition:opacity .7s ease .25s,translate .7s cubic-bezier(.2,.7,.2,1) .25s}
+.corretor.visivel .corretor-card{opacity:1;translate:0 0}
+
+/* Itens das listas entram um depois do outro */
+.surge .linha,.surge .preco,.surge .mcmv{opacity:0;translate:0 14px;transition:opacity .6s ease,translate .6s cubic-bezier(.2,.7,.2,1)}
+.surge.visivel .linha,.surge.visivel .preco,.surge.visivel .mcmv{opacity:1;translate:0 0}
+.surge .linha:nth-child(2){transition-delay:.1s}
+.surge .linha:nth-child(3){transition-delay:.2s}
+.surge .preco{transition-delay:.3s}
+.surge .mcmv{transition-delay:.4s}
+
+/* Brilho que passa de vez em quando nos botões principais */
+.btn{position:relative;overflow:hidden}
+#cta-principal::after,.final .btn::after,.barra .btn::after{
+  content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);
+  animation:brilho 6s 2.2s ease-in-out infinite;
+}
+
+/* Respostas ao passar o mouse e ao tocar */
+.btn .btn-seta,.btn-casas .btn-seta,.contato-seta{transition:transform .25s ease}
+.btn:hover .btn-seta,.btn-casas:hover .btn-seta,.contato:hover .contato-seta{transform:translateX(4px)}
+.btn:hover,.btn-casas:hover,.topo-btn:hover{translate:0 -2px}
+.btn,.btn-casas,.topo-btn{transition:transform .15s ease,box-shadow .2s ease,translate .2s ease}
+.icone{transition:background .25s ease,color .25s ease}
+.contato:hover .icone{background:var(--azul);color:#fff}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .surge .linha,.surge .preco,.surge .mcmv,.corretor .corretor-card{opacity:1;translate:none}
 }
 </style>
 </head>
